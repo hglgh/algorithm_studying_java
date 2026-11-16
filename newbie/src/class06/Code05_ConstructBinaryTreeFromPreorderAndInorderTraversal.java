@@ -5,7 +5,7 @@ import java.util.HashMap;
 /**
  * @ClassName: Code05_ConstructBinaryTreeFromPreorderAndInorderTraversal
  * @Package: class06
- * @Description: 105. 从前序与中序遍历序列构造二叉树 <link><a href="https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/">...</a></link>
+ * @Description:  <link><a href="https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/">105. 从前序与中序遍历序列构造二叉树</a></link>
  * @Author HGL
  * @Create: 2026/11/11 13:24
  */

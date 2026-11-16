@@ -51,7 +51,7 @@ public class Code03_SymmetricTree {
             return false;
         }
         // 两边都空：这一支同时走到头，算对上
-        if (t1 == null && t2 == null) {
+        if (t1 == null) {
             return true;
         }
         // 都不空：本节点值要相同，然后交叉比对

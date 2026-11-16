@@ -7,7 +7,7 @@ import java.util.PriorityQueue;
 /**
  * @ClassName: Code01_mergeKLists
  * @Package: class06
- * @Description: 合并 K 个升序链表  <link><a href="https://leetcode.cn/problems/merge-k-sorted-lists/description/">...</a></link>
+ * @Description: <link><a href="https://leetcode.cn/problems/merge-k-sorted-lists/description/">合并 K 个升序链表</a></link>
  * @Author HGL
  * @Create: 2026/11/11 10:13
  */

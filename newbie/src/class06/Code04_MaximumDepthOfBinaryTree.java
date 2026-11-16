@@ -3,7 +3,7 @@ package class06;
 /**
  * @ClassName: Code04_MaximumDepthOfBinaryTree
  * @Package: class06
- * @Description: 104. 二叉树的最大深度 <link><a href="https://leetcode.cn/problems/maximum-depth-of-binary-tree/description/">...</a></link>
+ * @Description: <link><a href="https://leetcode.cn/problems/maximum-depth-of-binary-tree/description/">104. 二叉树的最大深度</a></link>
  * @Author HGL
  * @Create: 2026/11/11 11:27
  */

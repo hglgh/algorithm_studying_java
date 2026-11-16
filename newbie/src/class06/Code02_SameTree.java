@@ -3,7 +3,7 @@ package class06;
 /**
  * @ClassName: Code02_SameTree
  * @Package: class06
- * @Description: 相同的树 <link><a href="https://leetcode.cn/problems/same-tree/description/">...</a></link>
+ * @Description:  <link><a href="https://leetcode.cn/problems/same-tree/description/">相同的树</a></link>
  * @Author HGL
  * @Create: 2026/11/11 10:42
  */
@@ -43,7 +43,7 @@ public class Code02_SameTree {
         }
         // 能走到这里，"一个空一个不空"已被排除，剩下的可能就是两个都空
         // 两边同时到底，说明这一支完全对得上，不用再往下比了
-        if (p == null && q == null) {
+        if (p == null) {
             return true;
         }
         // 两个节点都在：本格内容要相同，并且左枝、右枝也要分别完全相同
