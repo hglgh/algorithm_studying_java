@@ -11,6 +11,9 @@
               <option name="cwd" value="E:\codeFile\algorithm\algorithm_studying_java" />
               <option name="model" value="claude-sonnet-5" />
               <option name="permissionMode" value="acceptEdits" />
+              <option name="claudeSupplierId" value="__local_settings_json__" />
+              <option name="codexSupplierId" value="__codex_cli_login__" />
+              <option name="ompApprovalMode" value="" />
             </TabSessionState>
           </value>
         </entry>
