@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectCodeNotesSettings">
+    <option name="markdownPreviewLanguageProtocols">
+      <list>
+        <option value="ts" />
+        <option value="kt" />
+        <option value="ts" />
+        <option value="java" />
+        <option value="ts" />
+      </list>
+    </option>
+    <option name="markdownOutlineVisible" value="true" />
+  </component>
+</project>
