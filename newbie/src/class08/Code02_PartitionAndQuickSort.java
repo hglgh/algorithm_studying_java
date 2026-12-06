@@ -6,7 +6,7 @@ import java.util.Stack;
 /**
  * @ClassName: Code02_PartitionAndQuickSort
  * @Package: class08
- * @Description: 荷兰国旗分区（两路 / 三路）与三路快速排序；入口 quickSort(int[])，递归版 process，显式栈版 quickSort2
+ * @Description: 荷兰国旗分区（两路 / 三路）与三路快速排序；固定基准入口 quickSort(int[])/递归 process，随机基准入口 quickSort3(int[])/递归 process2，显式栈版 quickSort2
  * @Author HGL
  * @Create: 2026/11/18 16:18
  */
@@ -172,10 +172,10 @@ public class Code02_PartitionAndQuickSort {
         int index = left;
         while (index < more) {
             if (arr[index] < p) {
-                swap(arr, ++less, index++);
+                swap(arr, ++less, index++); // < p，换到 ++less，index 前进
             } else if (arr[index] > p) {
                 // 把未知元素从右区前沿换过来，index 不动，下一帧重新检查
-                swap(arr, --more, index);
+                swap(arr, --more, index); // > p，换到 --more，index 不动
             } else {
                 index++;             // == p，留在中间区继续往前
             }
@@ -260,6 +260,67 @@ public class Code02_PartitionAndQuickSort {
         int[] p = partition(arr, left, right);
         process(arr, left, p[0] - 1);   // 只排 < 区
         process(arr, p[1] + 1, right);  // 只排 > 区
+    }
+
+    /**
+     * 随机基准三路快排（对外入口）：和 quickSort 排的都是整个数组，区别只在基准从哪来
+     * <p>
+     * 为什么还要多造一个入口：quickSort 的基准固定取 arr[right]，已排序或逆序数组
+     * 每次分区都退化成 1 : N-1，必然 O(N²)；更糟的是这个退化由“输入决定”，
+     * 谁看过实现都能构造出打爆它的数组（2011 年 Java Arrays.sort 就因此被算法级 DoS 攻击）。
+     * 随机基准把同一份最坏情况从“输入决定”挪进“随机数决定”的概率里，
+     * 于是对任意输入，期望都是 O(N log N)。
+     * <p>
+     * 口诀：基准每层抽签，最坏交给概率
+     * <p>
+     * 边界防御和 quickSort 逐字相同：null / 空 / 单元素直接返回，
+     * 不让 right = -1 这种右边界流进 process2 的随机下标表达式
+     *
+     * @param arr 待排序数组，允许 null 和空数组
+     */
+    public static void quickSort3(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;   // null / 空 / 单元素：天然有序，也避免把 right = -1 传下去
+        }
+        process2(arr, 0, arr.length - 1);
+    }
+
+    /**
+     * 随机基准三路快排的递归过程：排好 arr[left..right]，每层先随机换基准再 partition
+     * <p>
+     * 口诀：先掷骰子换基准，递归只认 process2
+     * <p>
+     * 和 process 只差三行，但这三行互相扣死，缺一不可：
+     * - 随机下标 left + random * (right - left + 1)：+1 不能少，
+     *   因为 Math.random() 取不到 1，少了 +1 区间右端 right 永远抽不中，随机性有偏差
+     * - swap 到 arr[right]：复用 partition “基准放末尾”的约定，分区引擎一行不用改
+     * - 递归调用 process2 而不是 process：随机必须覆盖每一层。只随第一层等于只随一刀，
+     *   对方仍能构造“第一刀切完后左右子区间恰好有序”的数组，退化照旧发生
+     * <p>
+     * 现实类比：每层换一个抽签出来的队长。
+     * 固定队长（process）时，坏人把队伍事先按队长身高排好，每次分组必一头沉；
+     * 抽签队长（process2）时，坏人没法提前安排，分组比例只能听天由命。
+     * 类比失效的边界：抽签保证的是“期望”不坏，不保证每一次都分得好，
+     * 单次依然可能抽到极值切成 0 : N-1，只是概率极低
+     * <p>
+     * 复杂度：期望 O(N log N) / 最坏 O(N²)，但最坏概率约 2^(-N)，实际碰不到；
+     * 空间 O(log N) 期望（递归栈），不稳定
+     *
+     * @param arr   待排序数组
+     * @param left  区间左边界（含）
+     * @param right 区间右边界（含）
+     */
+    public static void process2(int[] arr, int left, int right) {
+        if (left >= right) {
+            return; // 0 或 1 个元素天然有序
+        }
+        // 抽签：从 [left, right] 里随机挑一个下标，换到末尾当基准
+        //right - left + 1 是区间 [left, right] 的长度，Math.random() * (right - left + 1) 是 [0, right - left + 1)
+        // left + (int) (Math.random() * (right - left + 1)) 是 [left, right] 范围内随机一个下标
+        swap(arr, left + (int) (Math.random() * (right - left + 1)), right);
+        int[] p = partition(arr, left, right);   // 分区引擎与固定基准版完全复用
+        process2(arr, left, p[0] - 1);           // 递归回随机版，随机性才能覆盖每一层
+        process2(arr, p[1] + 1, right);          // 只排 > 区，== 区整段跳过
     }
 
     /**
@@ -369,22 +430,25 @@ public class Code02_PartitionAndQuickSort {
             int[] origin = lenRandomValueRandom(maxLen, maxValue);
             int[] arr = copyArray(origin);
             int[] arr2 = copyArray(origin);
+            int[] arr3 = copyArray(origin);
             int[] expected = copyArray(origin);
             quickSort(arr);
             quickSort2(arr2);
+            quickSort3(arr3);
             Arrays.sort(expected);   // 系统方法当“标准答案”
-            if (!isEqual(arr, expected) || !isEqual(arr2, expected)) {
+            if (!isEqual(arr, expected) || !isEqual(arr2, expected) || !isEqual(arr3, expected)) {
                 succeed = false;
                 // 出问题立刻打印现场，方便定位
                 System.out.println("出错了！原始数组: " + Arrays.toString(origin));
                 System.out.println("递归版结果: " + Arrays.toString(arr));
                 System.out.println("栈版结果  : " + Arrays.toString(arr2));
+                System.out.println("随机版结果: " + Arrays.toString(arr3));
                 System.out.println("正确结果  : " + Arrays.toString(expected));
             }
             round++;
         }
         System.out.println(succeed
-                ? "对数器通过：" + testTime + " 轮随机用例，quickSort / quickSort2 均与 Arrays.sort 完全一致"
+                ? "对数器通过：" + testTime + " 轮随机用例，quickSort / quickSort2 / quickSort3 均与 Arrays.sort 完全一致"
                 : "对数器失败，已打印上面的出错现场");
 
         // 3. 全相同数组：三路快排的看家场景，partition 一趟就应该排完
@@ -395,10 +459,13 @@ public class Code02_PartitionAndQuickSort {
         // 4. 边界：null / 空数组 / 单元素
         quickSort(null);
         quickSort2(null);
+        quickSort3(null);
         quickSort(new int[]{});
         quickSort2(new int[]{});
+        quickSort3(new int[]{});
         quickSort(new int[]{7});
         quickSort2(new int[]{7});
+        quickSort3(new int[]{7});
         System.out.println("边界通过：null / 空数组 / 单元素无异常");
     }
 
