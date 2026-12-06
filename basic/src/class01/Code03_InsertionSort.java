@@ -21,7 +21,7 @@ public class Code03_InsertionSort {
         // 0~i 有序 → 把 i 位置的牌插进 0~i-1
         // 为什么外层从 i = 1 开始：0 位置是第一张牌，天然有序，没有可插入的对象；
         // i = 1 起左手 0~i-1 才非空，"插进左手"这个动作才成立
-        for (int i = 1; i < arr.length; i++) { // 外层：右手抽第 i 张牌
+        for (int i = 1; i < arr.length; i++) { // 外层：右手抽第 i 张牌 (固定右手牌元素)
             int insertValue = arr[i]; // 抽出待插的牌：不暂存的话，下面右移会把它覆盖
             int j = i - 1;            // 从左手最后一张开始往左比
             // 为什么用挪位而不是 swap：一次 swap 是 3 次赋值，插 K 步就 3K 次；
